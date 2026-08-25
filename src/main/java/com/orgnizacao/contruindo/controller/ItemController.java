@@ -17,9 +17,12 @@ import java.util.List;
 @RequestMapping("/itens")
 public class ItemController {
 
-    @Autowired
+
     ItemService itemService;
 
+    public ItemController(ItemService itemService) {
+        this.itemService = itemService;
+    }
 
     @PostMapping
     public ResponseEntity<Item> save(@RequestBody ItemDto dto){
