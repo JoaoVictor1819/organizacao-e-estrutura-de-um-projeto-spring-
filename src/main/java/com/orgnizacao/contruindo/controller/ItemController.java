@@ -34,5 +34,17 @@ public class ItemController {
         return ResponseEntity.status(HttpStatus.OK).body(itens);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity delete(@PathVariable Long id){
+        itemService.delete(id);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
+
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Item> update(@PathVariable Long id, @RequestBody ItemDto dto){
+         Item itemUpdate = itemService.update(id, dto);
+         return ResponseEntity.status(HttpStatus.OK).body(itemUpdate);
+    }
 
 }
