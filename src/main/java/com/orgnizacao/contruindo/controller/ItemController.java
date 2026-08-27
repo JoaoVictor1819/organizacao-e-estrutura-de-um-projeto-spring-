@@ -32,9 +32,10 @@ public class ItemController {
     }
 
     @GetMapping
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<Item>> findAllItens(){
         List<Item> itens = itemService.listarItem();
-        return ResponseEntity.status(HttpStatus.OK).body(itens);
+        return ResponseEntity.accepted().body(itens);
     }
 
 
