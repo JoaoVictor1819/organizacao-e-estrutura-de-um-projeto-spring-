@@ -7,6 +7,7 @@ import com.orgnizacao.contruindo.repository.ItemRepository;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.hibernate.ObjectNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-
+import java.util.Optional;
 
 
 @Slf4j
@@ -37,14 +38,12 @@ public class ItemService {
         return itemRepository.findAll();
     }
 
-    public boolean delete(Long id){
-        try{
-            itemRepository.deleteById(id);
-        }catch (RuntimeException ex){
-            log.info("Error during deletion");
-            return false;
+    public void delete(Long id)  {
+        if (!itemRepository.existsById(id)){
+            throw new RuntimeException("Item not found!");
         }
-        return true;
+        itemRepository.deleteById(id);
+
     }
 
     @Transactional

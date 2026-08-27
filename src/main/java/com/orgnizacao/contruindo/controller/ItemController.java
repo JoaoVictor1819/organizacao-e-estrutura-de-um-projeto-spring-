@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/itens")
@@ -32,17 +33,16 @@ public class ItemController {
     }
 
     @GetMapping
-    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<Item>> findAllItens(){
         List<Item> itens = itemService.listarItem();
-        return ResponseEntity.accepted().body(itens);
+        return ResponseEntity.ok(itens);
     }
 
 
     @GetMapping("/{id}")
     public ResponseEntity<Item> findID(@PathVariable Long id){
         var item = itemService.findById(id);
-        return ResponseEntity.status(HttpStatus.OK).body(item);
+        return ResponseEntity.ok(item);
     }
 
     @DeleteMapping("/{id}")
