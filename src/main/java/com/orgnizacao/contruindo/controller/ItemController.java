@@ -58,7 +58,7 @@ public class ItemController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Pode modificar o Item da API", description = "Modificar um item da API ao ser colocado o ID do item especifico")
-    public ResponseEntity<Item> update(@PathVariable Long id, @RequestBody ItemDto dto){
+    public ResponseEntity<Item> update(@Valid @PathVariable Long id, @RequestBody ItemDto dto){
          Item itemUpdate = itemService.update(id, dto);
          return ResponseEntity.status(HttpStatus.OK).body(itemUpdate);
     }
