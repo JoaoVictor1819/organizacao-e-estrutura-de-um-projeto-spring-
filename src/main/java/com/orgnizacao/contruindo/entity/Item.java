@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
@@ -21,6 +22,8 @@ public class Item {
     private Long id;
 
     private String name;
+    private BigDecimal price;
     private String description;
+
 
 }
