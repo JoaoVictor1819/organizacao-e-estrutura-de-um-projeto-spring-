@@ -28,7 +28,7 @@ public class ItemController {
 
     @PostMapping
     @Operation(summary = "Cadastrar Itens", description = "Cadastra um novo Iten que ainda nao existe para Tests da API!")
-    public ResponseEntity<Item> save(@Valid @RequestBody ItemDto dto){
+    public ResponseEntity<Item> save(@RequestBody @Valid ItemDto dto){
         var item = new Item();
         BeanUtils.copyProperties(dto, item);
         return ResponseEntity.status(HttpStatus.CREATED).body(itemService.salvar(item));
@@ -58,7 +58,7 @@ public class ItemController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Pode modificar o Item da API", description = "Modificar um item da API ao ser colocado o ID do item especifico")
-    public ResponseEntity<Item> update(@Valid @PathVariable Long id, @RequestBody ItemDto dto){
+    public ResponseEntity<Item> update(@PathVariable @Valid Long id, @RequestBody ItemDto dto){
          Item itemUpdate = itemService.update(id, dto);
          return ResponseEntity.status(HttpStatus.OK).body(itemUpdate);
     }

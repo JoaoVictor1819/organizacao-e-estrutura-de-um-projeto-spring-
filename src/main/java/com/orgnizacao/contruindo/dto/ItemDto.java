@@ -7,20 +7,17 @@ import java.math.BigDecimal;
 public record ItemDto(
 
         @Size(min = 3, max = 25, message = "Invalid Name!")
-        @NotNull(message = "Value cannot be null.")
-        @NotEmpty(message = "This field cannot be empty.")
+        @NotBlank(message = "Name cannot be null and cannot be empty.")
         String name,
 
 
         @DecimalMin(value = "1.00", message = "Invalid Price!")
         @Positive
-        @NotNull(message = "Value cannot be null.")
-        @NotEmpty(message = "This field cannot be empty.")
+        @NotBlank(message = "Price cannot be null and cannot be empty.")
         BigDecimal price,
 
 
         @Size(max = 70, min = 20, message = "Invalid Description!")
-        @NotNull(message = "Value cannot be null.")
-        @NotEmpty(message = "This field cannot be empty.")
+        @NotBlank(message = "Description cannot be null and cannot be empty.")
         String description) {
 }
