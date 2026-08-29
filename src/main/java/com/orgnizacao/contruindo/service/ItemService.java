@@ -4,19 +4,11 @@ package com.orgnizacao.contruindo.service;
 import com.orgnizacao.contruindo.dto.ItemDto;
 import com.orgnizacao.contruindo.entity.Item;
 import com.orgnizacao.contruindo.repository.ItemRepository;
-import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.ObjectNotFoundException;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Optional;
 
 
 @Slf4j

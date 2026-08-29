@@ -10,10 +10,9 @@ public record ItemDto(
         @NotBlank(message = "Name cannot be null and cannot be empty.")
         String name,
 
-
-        @DecimalMin(value = "1.00", message = "Invalid Price!")
+        @NotNull(message = "Price cannot be null and cannot be empty.")
+        @DecimalMin(value = "00.1", message = "Invalid Price!")
         @Positive
-        @NotBlank(message = "Price cannot be null and cannot be empty.")
         BigDecimal price,
 
 
