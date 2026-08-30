@@ -16,12 +16,20 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
 
     @ExceptionHandler(ItemNotFoundException.class)
-    private ResponseEntity<String> itemNotFounHandler(ItemNotFoundException ex){
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Item not found!");
+    private ResponseEntity<RestErrorMenssage> itemNotFounHandler(ItemNotFoundException ex){
+        RestErrorMenssage tratamentoResponse = new RestErrorMenssage(HttpStatus.NOT_FOUND,ex.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(tratamentoResponse);
     }
 
     @ExceptionHandler(ItemException.class)
-    private ResponseEntity<String> itemFullErrorHandler(ItemException ex){
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Itens is Full!");
+    private ResponseEntity<RestErrorMenssage> itemFullErrorHandler(ItemException ex){
+        RestErrorMenssage tratamentoResponse = new RestErrorMenssage(HttpStatus.INTERNAL_SERVER_ERROR,ex.getMessage());
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(tratamentoResponse);
+    }
+
+    @ExceptionHandler(RuntimeException.class)
+    private ResponseEntity<RestErrorMenssage> rumtimeErrorHandler(RuntimeException ex){
+        RestErrorMenssage tratamentoResponse = new RestErrorMenssage(HttpStatus.INTERNAL_SERVER_ERROR,ex.getMessage());
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(tratamentoResponse);
     }
 }
