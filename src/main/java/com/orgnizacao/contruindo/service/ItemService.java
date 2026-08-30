@@ -3,6 +3,7 @@ package com.orgnizacao.contruindo.service;
 
 import com.orgnizacao.contruindo.dto.ItemDto;
 import com.orgnizacao.contruindo.entity.Item;
+import com.orgnizacao.contruindo.exception.ItemNotFoundException;
 import com.orgnizacao.contruindo.repository.ItemRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -32,7 +33,7 @@ public class ItemService {
 
     public void delete(Long id)  {
         if (!itemRepository.existsById(id)){
-            throw new RuntimeException("Item not found!");
+            throw new ItemNotFoundException("Item Id: " +id+ " not found!");
         }
         itemRepository.deleteById(id);
 
@@ -41,15 +42,17 @@ public class ItemService {
     @Transactional
     public Item update(Long id, ItemDto dto){
         Item item = itemRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("Item not found!"));
+                .orElseThrow(()-> new ItemNotFoundException("Item Id: " +id+ " not found!"));
+
         item.setName(dto.name());
         item.setDescription(dto.description());
+
         return itemRepository.save(item);
     }
 
     public Item findById(Long id){
        return itemRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Item not found!"));
+                .orElseThrow(() -> new ItemNotFoundException("Item Id: "+id+" Not found!"));
     }
 
 }
