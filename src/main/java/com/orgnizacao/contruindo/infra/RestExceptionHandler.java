@@ -32,4 +32,10 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
         RestErrorMenssage tratamentoResponse = new RestErrorMenssage(HttpStatus.INTERNAL_SERVER_ERROR,ex.getMessage());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(tratamentoResponse);
     }
+
+    @ExceptionHandler(Exception.class)
+    private ResponseEntity<RestErrorMenssage> exceptionHandler(Exception ex){
+        RestErrorMenssage tratamentoResponse = new RestErrorMenssage(HttpStatus.INTERNAL_SERVER_ERROR,ex.getMessage());
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(tratamentoResponse);
+    }
 }
