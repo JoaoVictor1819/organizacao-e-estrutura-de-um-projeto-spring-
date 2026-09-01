@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/itens")
+@RequestMapping("/v1/itens")
 @Tag(name = "Itens", description = "Gerenciador Dos ITens da API")
 public class ItemController {
 
