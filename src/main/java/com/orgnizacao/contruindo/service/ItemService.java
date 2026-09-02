@@ -45,6 +45,7 @@ public class ItemService {
                 .orElseThrow(()-> new ItemNotFoundException("Item Id: " +id+ " not found!"));
 
         item.setName(dto.name());
+        item.setPrice(dto.price());
         item.setDescription(dto.description());
 
         return itemRepository.save(item);
