@@ -12,4 +12,5 @@
 
 
 - Utilizando o Swagger é uma especificação open-source e um conjunto de ferramentas projetadas para simplificar o desenvolvimento, documentação e consumo de APIs RESTful. 
-Resumidamente, o ``Swagger`` transforma a documentação de API de um processo manual e propenso a erros em uma prática automática, viva e padronizada, aumentando a eficiência no ciclo de desenvolvimento de software.
+Resumo:
+``Swagger`` transforma a documentação de API de um processo manual e propenso a erros em uma prática automática, viva e padronizada, aumentando a eficiência no ciclo de desenvolvimento de software.
